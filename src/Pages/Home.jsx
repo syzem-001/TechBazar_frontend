@@ -3,22 +3,14 @@ import { useState } from 'react'
 import { useEffect } from 'react'
 import { getCategories } from '../api'
 import { CategCards } from '../components/CategCards'
+import { useContext } from 'react'
+import { UserContext } from '../context/UserContext'
+import { CategContext } from '../context/CategoriesContext'
 
 export const Home = () => {
+  const {categories} = useContext(CategContext)  
 
-  const [categories, setCategories] = useState(null)
 
-  useEffect(() => {
-    getCategories().then(setCategories)
-  
-  }, [])
-  
-
-  categories && console.log(categories);
-  
-
-  
-    
   return (
     <div className='flex flex-wrap justify-center items-center gap-4 p-4'>
        {

@@ -7,6 +7,7 @@ import { Products } from './Pages/Products'
 import { Login } from './Pages/Login'
 import { useContext } from 'react'
 import { UserContext } from './context/UserContext'
+import { AddProduct } from './components/AddProduct'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -20,6 +21,7 @@ function App() {
     {path:'products',element:<Products/>},
     {path:'products/:categId',element:<Products/>},
     {path:'login',element:<Login/>},
+    {path:'AddProduct' , element:<AddProduct/>}
   ]
 }])
 

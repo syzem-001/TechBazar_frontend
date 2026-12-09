@@ -33,7 +33,10 @@ export const Header = () => {
           <NavLink to="/" className={navLinkClass}> Kezdőlap</NavLink>
 
           <NavLink to="/products" className={navLinkClass}>Termékek</NavLink>
-
+          {
+            isLoggedIn &&
+                <NavLink to="AddProduct" className={navLinkClass}>Hírdetés</NavLink>
+          }
           {
              isLoggedIn ? 
               <>
@@ -48,6 +51,7 @@ export const Header = () => {
                 :
                 <NavLink to="/login" className={navLinkClass}><IoLogIn/></NavLink>
           }
+        
         </div>
 
       </div>
