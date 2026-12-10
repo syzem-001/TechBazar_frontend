@@ -58,3 +58,18 @@ export const addProduct = async(product) => {
         
     }
 }
+
+
+export const getProducts = async() => {
+    try {
+        const result = await getDocs(collection(db,"products"))
+        if(!result.empty){
+            const productList = result.docs.map((doc) => ({id : doc.id,...doc.data()}))
+            return productList
+        }
+    } catch (error) {
+        console.log(error);
+        
+    }
+}
+

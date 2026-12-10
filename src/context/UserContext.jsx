@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { createContext } from 'react'
 import { auth } from '../firebase'
 import { useEffect } from 'react'
+import { getProducts } from '../api'
 
 export const UserContext = createContext()
 
@@ -25,7 +26,7 @@ export const UserProvider = ({children}) => {
     
 
   return (
-    <UserContext.Provider value={{user,LogoutUser,isLoggedIn:!!user}}>
+    <UserContext.Provider value={{user,LogoutUser,isLoggedIn:!!user,}}>
         {children}
     </UserContext.Provider>
   )

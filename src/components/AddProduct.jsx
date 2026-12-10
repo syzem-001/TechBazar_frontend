@@ -6,6 +6,7 @@ import { UserContext } from '../context/UserContext'
 import { Navigate, useNavigate } from 'react-router'
 import { addProduct } from '../api'
 import Swal from 'sweetalert2'
+import { uploadImage } from '../convertToBase64'
 
 export const AddProduct = () => {
     const {categories,conditions } = useContext(CategContext)
@@ -18,9 +19,15 @@ export const AddProduct = () => {
     
     const {register,handleSubmit,formState: { errors },reset} = useForm();
 
-    const addNewProduct = async(data) => {
-        const newProduct = {...data,uid:user.uid,images:[]}
+    const addNewProduct = async({images, ...data}) => {
         try {
+            const image = images?.[0]
+            if (!image) {
+                throw new Error("Válassz ki egy képet!")
+            }
+
+            const uploadedImage = await uploadImage(image)
+            const newProduct = {...data,uid:user.uid,images: uploadedImage}
             await addProduct(newProduct)
             Swal.fire({
                 title: "Sikeres Publikálás!",
@@ -90,12 +97,18 @@ export const AddProduct = () => {
 
                 <fieldset className="fieldset">
                     <label className="label" htmlFor="name">Termék Képek</label>
-                    <div className='broder border-2 font-bold'>Képek majd később</div>
+                    <input
+                        type='file'
+                        accept='image/*'
+                        className='border border-2 font-bold'
+                        {...register('images', {required: "Válassz ki egy képet!"})}
+                    />
+                    {errors.images && <p className='text-ms text-red-600'>{errors.images.message}</p>}
                 </fieldset>
                 
 
                 <div>
-                    <button type="submit" className='btn btn-accent' >Hírdetés Leadása</button>
+                    <button type="submit" className='btn btn-accent'>Hírdetés Leadása</button>
                     <button type="button" className='btn btn-error' onClick={()=> reset()}>Hírdetés Törlése</button>
                 </div>
                 
