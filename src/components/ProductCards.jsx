@@ -8,7 +8,7 @@ export const ProductCards = ({ data }) => {
     const {categories, conditions} = useContext(CategContext)
 
   return (
-    <div className="card bg-base-100 w-96 shadow-sm">
+    <div className="card bg-sky-300 w-96 shadow-sm text-sky-950">
       <figure className="px-10 pt-10">
         <img src={data.images.url} className="rounded-xl" />
       </figure>

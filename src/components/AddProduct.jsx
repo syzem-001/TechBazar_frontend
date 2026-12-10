@@ -3,16 +3,13 @@ import { useContext } from 'react'
 import { CategContext } from '../context/CategoriesContext'
 import { useForm } from 'react-hook-form'
 import { UserContext } from '../context/UserContext'
-import { Navigate, useNavigate } from 'react-router'
 import { addProduct } from '../api'
 import Swal from 'sweetalert2'
 import { uploadImage } from '../convertToBase64'
 
 export const AddProduct = () => {
     const {categories,conditions } = useContext(CategContext)
-    const navigate = useNavigate()
-    const {user,isLoggedIn}= useContext(UserContext)
-    !isLoggedIn && navigate("/")
+    const {user}= useContext(UserContext)
     categories && console.log(categories);
 
     conditions && console.log(conditions);

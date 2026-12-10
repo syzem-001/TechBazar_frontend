@@ -1,10 +1,8 @@
 
 import { signInWithPopup } from 'firebase/auth'
 import { GoogleAuthProvider } from 'firebase/auth'
-import React from 'react'
-import { useState } from 'react'
 import { auth } from '../firebase'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { SaveUsers } from '../api'
 
 const provider = new GoogleAuthProvider()
@@ -12,13 +10,14 @@ const provider = new GoogleAuthProvider()
 export const Login = () => {
 
   const navigate =  useNavigate()
+  const location = useLocation()
 
   const handeLogin = async() =>
   {
     try {
      const result = await signInWithPopup(auth,provider)
      const success = await SaveUsers(result.user)
-     if(success)navigate('/')
+     if(success)navigate(location.state?.from?.pathname ?? '/', {replace:true})
      else console.log('nem sikerült a mentése')
     } catch (error) {
       console.error('Google-bejelentkezési hiba:', error)
